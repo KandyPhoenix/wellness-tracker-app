@@ -4653,6 +4653,8 @@
         function deleteEntry(dateStr) {
             if (confirm('Delete this entry?')) {
                 delete appData.dailyLogs[dateStr];
+                if (!Array.isArray(appData.deletedLogDates)) appData.deletedLogDates = [];
+                appData.deletedLogDates.push(dateStr);
                 saveData();
                 renderHistory();
                 renderCalendar();
@@ -6331,6 +6333,11 @@
 
         function deleteLabEntry(index) {
             if (confirm('Delete this lab entry?')) {
+                const gone = appData.labResults[index];
+                if (gone && gone.date) {
+                    if (!Array.isArray(appData.deletedLabDates)) appData.deletedLabDates = [];
+                    appData.deletedLabDates.push(gone.date);
+                }
                 appData.labResults.splice(index, 1);
                 saveData();
                 renderLabsTab();
@@ -7593,6 +7600,38 @@
             }
         }
 
+        // Merge another copy of the data into `primary` without losing anything.
+        // Labs and daily logs are matched by date; `primary` wins for dates it already has.
+        // Dates deleted on any device (deletedLabDates / deletedLogDates) are not brought back,
+        // unless `primary` has the date again (re-added). Returns how many items were added.
+        function mergeSyncData(primary, other) {
+            if (!primary || !other) return 0;
+            const tl = new Set([...(primary.deletedLabDates || []), ...(other.deletedLabDates || [])]);
+            const tg = new Set([...(primary.deletedLogDates || []), ...(other.deletedLogDates || [])]);
+            if (!Array.isArray(primary.labResults)) primary.labResults = [];
+            if (!primary.dailyLogs) primary.dailyLogs = {};
+            const have = new Set(primary.labResults.map(l => l && l.date).filter(Boolean));
+            let added = 0;
+            (Array.isArray(other.labResults) ? other.labResults : []).forEach(l => {
+                if (l && l.date && !have.has(l.date) && !tl.has(l.date)) {
+                    primary.labResults.push(l); have.add(l.date); added++;
+                }
+            });
+            Object.keys(other.dailyLogs || {}).forEach(d => {
+                if (!(d in primary.dailyLogs) && !tg.has(d)) { primary.dailyLogs[d] = other.dailyLogs[d]; added++; }
+            });
+            have.forEach(d => tl.delete(d));
+            Object.keys(primary.dailyLogs).forEach(d => tg.delete(d));
+            primary.deletedLabDates = [...tl];
+            primary.deletedLogDates = [...tg];
+            return added;
+        }
+
+        function refreshAfterMerge() {
+            try { renderCalendar(); updateStats(); } catch (e) {}
+            try { if (typeof renderLabsTab === 'function') renderLabsTab(); } catch (e) {}
+        }
+
         function syncToFirebase(immediate) {
             if (!FIREBASE_READY || !docRef) return;
             // SAFETY: Never push empty/default data to Firebase — it would overwrite real data
@@ -7605,6 +7644,15 @@
             syncDebounceTimer = setTimeout(async () => {
                 try {
                     setSyncStatus('syncing');
+                    // Never overwrite what another device added: merge the cloud copy in first
+                    const cloudDoc = await docRef.get();
+                    if (cloudDoc.exists) {
+                        const merged = mergeSyncData(appData, decodeFromCloud(cloudDoc.data()));
+                        if (merged > 0) {
+                            console.log('syncToFirebase: kept ' + merged + ' item(s) from the cloud that this device did not have');
+                            refreshAfterMerge();
+                        }
+                    }
                     appData.lastModified = Date.now();
                     localStorage.setItem('wellnessTracker_v1', JSON.stringify(appData));
                     await docRef.set(encodeForCloud(appData));
@@ -7639,6 +7687,7 @@
                             syncToFirebase();
                             return;
                         }
+                        const keptLocal = mergeSyncData(remoteData, appData);
                         appData = remoteData;
                         if (!appData.appointments) appData.appointments = [];
                         localStorage.setItem('wellnessTracker_v1', JSON.stringify(appData));
@@ -7649,6 +7698,12 @@
                         updateInjectionSiteRotation();
                         renderNadMiniChart();
                         console.log('syncFromFirebase: pulled ' + remoteLogCount + ' logs from Firebase');
+                        try { if (typeof renderLabsTab === 'function') renderLabsTab(); } catch (e) {}
+                        if (keptLocal > 0) {
+                            console.log('syncFromFirebase: kept ' + keptLocal + ' local item(s) the cloud did not have — uploading them');
+                            syncToFirebase(true);
+                            return;
+                        }
                     } else if (localModified > remoteModified) {
                         // This device has changes the cloud never received (e.g. an earlier save failed) — upload them
                         console.log('syncFromFirebase: local is newer than the cloud — pushing local changes');
