@@ -261,6 +261,17 @@ ipcMain.on('setup-reminders', (event, data) => {
     setupReminders(data.medications, data.checkinReminder);
 });
 
+// Windows/Electron bug: after a native alert()/confirm() closes, text inputs
+// stop accepting keystrokes until the window is blurred and refocused.
+ipcMain.on('refocus-window', (event) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (win && !win.isDestroyed()) {
+        win.blur();
+        win.focus();
+        event.sender.focus();
+    }
+});
+
 ipcMain.on('show-notification', (event, data) => {
     showNotification(data.title, data.body);
 });

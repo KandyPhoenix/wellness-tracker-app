@@ -31,6 +31,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
         ipcRenderer.on('system-resumed', callback);
     },
 
+    // Restore keyboard focus after a native alert/confirm dialog
+    refocusWindow: () => ipcRenderer.send('refocus-window'),
+
     // Check if running in Electron
     isElectron: true,
 

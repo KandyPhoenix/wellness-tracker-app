@@ -7377,6 +7377,20 @@
             }
         }
 
+        // Electron on Windows: after a native alert()/confirm() closes, text boxes
+        // (e.g. "Add New Medication" name) stop taking typing. Refocus the window
+        // after every dialog so typing works again.
+        if (window.electronAPI && window.electronAPI.refocusWindow) {
+            ['alert', 'confirm', 'prompt'].forEach(function(fn) {
+                const original = window[fn].bind(window);
+                window[fn] = function() {
+                    const result = original.apply(null, arguments);
+                    window.electronAPI.refocusWindow();
+                    return result;
+                };
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', init);
 
         // Close modal on escape key
