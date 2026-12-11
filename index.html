@@ -7420,6 +7420,36 @@
             }
         }
 
+        // Firestore caps one document at ~40,000 index entries (every field is indexed).
+        // Hundreds of daily logs push past that and every save fails with "invalid-argument".
+        // So the cloud copy keeps the last 30 days of logs as normal fields (the reminder
+        // Cloud Function reads today's log) and packs older logs into one JSON string field.
+        const CLOUD_RECENT_DAYS = 30;
+        function encodeForCloud(data) {
+            const out = Object.assign({}, data);
+            const logs = data.dailyLogs || {};
+            const cutoff = new Date();
+            cutoff.setDate(cutoff.getDate() - CLOUD_RECENT_DAYS);
+            const cutoffStr = cutoff.getFullYear() + '-' + String(cutoff.getMonth() + 1).padStart(2, '0') + '-' + String(cutoff.getDate()).padStart(2, '0');
+            const recent = {}, archive = {};
+            Object.keys(logs).forEach(function(k) {
+                if (k >= cutoffStr) recent[k] = logs[k]; else archive[k] = logs[k];
+            });
+            out.dailyLogs = recent;
+            out.dailyLogsArchiveJson = JSON.stringify(archive);
+            return out;
+        }
+        function decodeFromCloud(remote) {
+            const data = Object.assign({}, remote);
+            let archive = {};
+            if (typeof data.dailyLogsArchiveJson === 'string') {
+                try { archive = JSON.parse(data.dailyLogsArchiveJson) || {}; } catch (e) { console.error('Bad dailyLogsArchiveJson', e); }
+            }
+            delete data.dailyLogsArchiveJson;
+            data.dailyLogs = Object.assign({}, archive, data.dailyLogs || {});
+            return data;
+        }
+
         let lastSyncError = null;
         function setSyncStatus(status, err) {
             const el = document.getElementById('sync-status');
@@ -7466,7 +7496,7 @@
                     setSyncStatus('syncing');
                     appData.lastModified = Date.now();
                     localStorage.setItem('wellnessTracker_v1', JSON.stringify(appData));
-                    await docRef.set(appData);
+                    await docRef.set(encodeForCloud(appData));
                     setSyncStatus('synced');
                 } catch (err) {
                     console.error('Firebase sync failed:', err);
@@ -7485,7 +7515,7 @@
                 setSyncStatus('syncing');
                 const doc = await docRef.get();
                 if (doc.exists) {
-                    const remoteData = doc.data();
+                    const remoteData = decodeFromCloud(doc.data());
                     const localModified = appData.lastModified || 0;
                     const remoteModified = remoteData.lastModified || 0;
                     const remoteLogCount = remoteData.dailyLogs ? Object.keys(remoteData.dailyLogs).length : 0;
@@ -7543,7 +7573,7 @@
                 }
                 const doc = await docRef.get();
                 if (doc.exists) {
-                    const remoteData = doc.data();
+                    const remoteData = decodeFromCloud(doc.data());
                     const remoteLogCount = remoteData.dailyLogs ? Object.keys(remoteData.dailyLogs).length : 0;
                     if (remoteLogCount === 0) {
                         if (statusEl) statusEl.textContent = 'Remote data is empty — nothing to pull.';
