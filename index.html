@@ -2430,6 +2430,172 @@
                     </div>
                 </div>
 
+                <!-- Progesterone Guide -->
+                <div class="resource-dropdown" style="margin-bottom: 15px;">
+                    <div onclick="toggleResourceSection('progesterone-guide')" style="background: linear-gradient(135deg, #00897b 0%, #26a69a 100%); color: white; padding: 20px; border-radius: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="color: white; margin: 0;">🌙 Adding Progesterone: What to Expect at 45, on TRT</h3>
+                        <span id="progesterone-guide-arrow" style="font-size: 20px; transition: transform 0.3s;">▼</span>
+                    </div>
+                    <div id="progesterone-guide-content" style="display: none; background: #f8f9fa; border-radius: 0 0 15px 15px; padding: 20px; margin-top: -10px;">
+                        <style>
+                            #progesterone-guide-content table { width: 100%; border-collapse: collapse; background: white; font-size: 0.88em; margin-bottom: 10px; }
+                            #progesterone-guide-content th { background: #e0f2f1; color: #00695c; text-align: left; padding: 8px; }
+                            #progesterone-guide-content td { padding: 8px; border-top: 1px solid #eee; color: #555; vertical-align: top; }
+                            #progesterone-guide-content .pg-box { background: white; padding: 15px 20px; border-radius: 10px; border-left: 4px solid #00897b; overflow-x: auto; }
+                            #progesterone-guide-content h4 { color: #00897b; margin-bottom: 12px; }
+                            #progesterone-guide-content .pg-sec { margin-bottom: 25px; }
+                            #progesterone-guide-content ul { margin: 0 0 10px 20px; color: #555; }
+                            #progesterone-guide-content li { margin-bottom: 6px; }
+                            #progesterone-guide-content p { color: #555; margin-bottom: 10px; }
+                            #progesterone-guide-content a { color: #00897b; }
+                            @media (max-width: 600px) {
+                                #progesterone-guide-content { padding: 15px 10px !important; }
+                                #progesterone-guide-content .pg-box { padding: 12px; }
+                                #progesterone-guide-content table:not(.pg-keep), #progesterone-guide-content table:not(.pg-keep) tbody, #progesterone-guide-content table:not(.pg-keep) tr, #progesterone-guide-content table:not(.pg-keep) td { display: block; width: 100%; box-sizing: border-box; }
+                                #progesterone-guide-content table:not(.pg-keep) tr:first-child { display: none; }
+                                #progesterone-guide-content table:not(.pg-keep) tr { border-top: 1px solid #e0f2f1; padding: 8px 0; }
+                                #progesterone-guide-content table:not(.pg-keep) td { border: none; padding: 2px 4px; }
+                                #progesterone-guide-content table:not(.pg-keep) td:first-child { font-weight: 600; color: #00695c; }
+                            }
+                        </style>
+
+                        <p style="font-size: 0.85em; color: #888;">Guide dated Dec 11, 2026. A research summary to take to your prescriber, not medical advice. <a href="https://claude.ai/artifact/5LXXXuyuanPYdPDygHRYap" target="_blank" rel="noopener">Full guide with all sources</a></p>
+
+                        <div class="pg-sec">
+                            <h4>📌 Bottom Line</h4>
+                            <div class="pg-box">
+                                <p>Oral micronized progesterone at bedtime has solid evidence for three things: <strong>protecting the uterine lining, helping sleep, and easing hot flashes and night sweats</strong>. Most of the rest is plausible but unproven. No study has tested progesterone together with testosterone in women.</p>
+                                <p style="margin-bottom: 0;"><strong>Evidence tags:</strong> Proven = randomized trials or the FDA label · Likely = consistent but smaller studies · Possible = theory or mixed results · Unknown = not studied in women on TRT.</p>
+                            </div>
+                        </div>
+
+                        <div class="pg-sec">
+                            <h4>❓ Questions for Your Prescriber</h4>
+                            <div class="pg-box">
+                                <ul>
+                                    <li>Which form, dose and schedule: nightly, or 12–14 days a month?</li>
+                                    <li>Do I still have cycles, and how should progesterone fit around them?</li>
+                                    <li>Do I need it for uterine protection with my current testosterone and estradiol levels?</li>
+                                    <li>Which labs before starting, and when to recheck?</li>
+                                    <li>Is it safe with my other medications, including Wellbutrin?</li>
+                                    <li>Which symptoms mean I should call you or stop?</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="pg-sec">
+                            <h4>🔬 Progesterone Basics</h4>
+                            <div class="pg-box">
+                                <p>The ovary makes progesterone after ovulation. Rare ovulation or short second halves of the cycle mean little progesterone, a pattern that gets more common in perimenopause. It balances estrogen in the uterus, calms the brain (its metabolite allopregnanolone acts on GABA receptors, which causes drowsiness), and affects temperature, fluid and breast tissue.</p>
+                                <table>
+                                    <tr><th>Type</th><th>Examples</th></tr>
+                                    <tr><td><strong>Micronized progesterone</strong> (same molecule your body makes)</td><td>Prometrium and generics (oral), vaginal gels</td></tr>
+                                    <tr><td><strong>Synthetic progestins</strong> (behave differently)</td><td>Provera, norethindrone, levonorgestrel (Mirena, many pills)</td></tr>
+                                </table>
+                                <p style="margin-bottom: 0;">Oral capsules at bedtime are the most studied. Skin creams give low, unreliable levels and are not accepted as uterine protection.</p>
+                            </div>
+                        </div>
+
+                        <div class="pg-sec">
+                            <h4>✅ What It Is Proven to Do</h4>
+                            <div class="pg-box">
+                                <table>
+                                    <tr><th>Effect</th><th>Finding</th><th>Tag</th></tr>
+                                    <tr><td>Protects the uterine lining</td><td>Estrogen alone caused complex/atypical hyperplasia in 34% over 3 years. Adding progesterone 200 mg for 12 days a month brought rates down to placebo levels. (<a href="https://doi.org/10.1001/jama.1996.03530290040035" target="_blank" rel="noopener">PEPI 1996</a>)</td><td>Proven</td></tr>
+                                    <tr><td>Fewer hot flashes and night sweats (after menopause)</td><td>300 mg at bedtime cut the hot-flash score by 10.0 points vs 4.4 on placebo. (<a href="https://doi.org/10.1097/gme.0b013e318247f07a" target="_blank" rel="noopener">Hitchcock 2012</a>)</td><td>Proven</td></tr>
+                                    <tr><td>No rebound when stopped</td><td>Hot flashes returned slowly, without the rebound seen after stopping estrogen. (<a href="https://doi.org/10.3109/09513590.2012.705390" target="_blank" rel="noopener">Prior 2012</a>)</td><td>Likely</td></tr>
+                                    <tr><td>Night sweats and sleep (perimenopause)</td><td>In 189 women aged 35–58, the main hot-flash score did not differ significantly, but night sweats and sleep quality improved, with no rise in depression. (<a href="https://doi.org/10.1038/s41598-023-35826-w" target="_blank" rel="noopener">Prior 2023</a>)</td><td>Likely</td></tr>
+                                    <tr><td>Falls asleep faster</td><td>A review of 9 trials found shorter time to fall asleep. Total sleep time was not clearly better. (<a href="https://doi.org/10.1210/clinem/dgaa873" target="_blank" rel="noopener">Nolan 2021</a>)</td><td>Proven (modest)</td></tr>
+                                    <tr><td>No clear rise in blood-clot risk</td><td>Not linked to clots (odds ratio 0.7); some synthetic progestins were linked to about 4× the risk. Observational study. (<a href="https://doi.org/10.1161/CIRCULATIONAHA.106.642280" target="_blank" rel="noopener">ESTHER 2007</a>)</td><td>Likely</td></tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="pg-sec">
+                            <h4>🌱 What It May Do for You</h4>
+                            <div class="pg-box">
+                                <p>The most realistic gains are better sleep and fewer night sweats. No study has looked at women with lifelong low progesterone who start it at 45.</p>
+                                <table>
+                                    <tr><th>Possible effect</th><th>Evidence</th><th>Tag</th></tr>
+                                    <tr><td>Deeper, easier sleep</td><td>Better self-rated sleep in perimenopause; faster sleep onset in trials.</td><td>Likely</td></tr>
+                                    <tr><td>Fewer night sweats</td><td>Fewer self-reported night sweats in perimenopause.</td><td>Likely</td></tr>
+                                    <tr><td>Steadier mood</td><td>Estradiol patch plus progesterone: depressive symptoms in 17% vs 32% on placebo, early transition only. Progesterone's own share is unknown. (<a href="https://doi.org/10.1001/jamapsychiatry.2017.3998" target="_blank" rel="noopener">Gordon 2018</a>)</td><td>Possible</td></tr>
+                                    <tr><td>No worsening of mood</td><td>Progesterone alone did not raise depression scores in perimenopause.</td><td>Likely</td></tr>
+                                    <tr><td>Bone protection</td><td>One study linked skipped ovulation to 4.2%/yr spinal bone loss; a second did not confirm it. (<a href="https://doi.org/10.1056/NEJM199011013231801" target="_blank" rel="noopener">Prior 1990</a>, <a href="https://doi.org/10.1210/jcem.81.2.8636286" target="_blank" rel="noopener">Waller 1996</a>)</td><td>Possible (mixed)</td></tr>
+                                    <tr><td>Small rise in free T4</td><td>Free T4 rose about 0.8 pmol/L more than placebo; may shift thyroid labs. (<a href="https://doi.org/10.1111/cen.12128" target="_blank" rel="noopener">Sathi 2013</a>)</td><td>Possible</td></tr>
+                                </table>
+                                <p style="margin-bottom: 0; font-size: 0.9em;">Claims online about libido, energy, weight loss or hair growth have no trial evidence and are left out.</p>
+                            </div>
+                        </div>
+
+                        <div class="pg-sec">
+                            <h4>💉 Progesterone and Your TRT</h4>
+                            <div class="pg-box">
+                                <p><strong>No published trial has tested progesterone with testosterone in women.</strong> They act on different receptors. The main reason to pair them is the estradiol your testosterone can make.</p>
+                                <ul>
+                                    <li><strong>Testosterone can become estradiol</strong> (via aromatase). If your estradiol runs high, the uterine lining sees more estrogen, which progesterone protects against.</li>
+                                    <li><strong>Female-range testosterone alone</strong> showed no lining overgrowth in studies up to 2 years. Higher levels were not covered. (<a href="https://doi.org/10.1016/j.maturitas.2009.01.012" target="_blank" rel="noopener">Shufelt 2009</a>)</li>
+                                    <li><strong>Long-term safety of testosterone in women is not established.</strong> The 2019 global consensus supports doses that keep levels in the premenopausal female range. (<a href="https://doi.org/10.1210/jc.2019-01603" target="_blank" rel="noopener">Davis 2019</a>)</li>
+                                </ul>
+                                <p><strong>Unknown:</strong> whether progesterone changes how TRT feels, your testosterone or SHBG levels, androgen side effects, or breast risk on TRT.</p>
+                                <p style="margin-bottom: 0;"><strong>In practice:</strong> high estradiol on TRT makes uterine protection the strongest reason to add it. Low estradiol and no sleep or sweat problems make the case weaker. Keep your TRT dose steady for the first 2–3 months so you can tell which hormone caused which change.</p>
+                            </div>
+                        </div>
+
+                        <div class="pg-sec">
+                            <h4>⚖️ Pros and Cons</h4>
+                            <div class="pg-box">
+                                <table>
+                                    <tr><th>Pros</th><th>Cons</th></tr>
+                                    <tr><td>Protects the uterine lining if estradiol runs high</td><td>Not studied in combination with testosterone in women</td></tr>
+                                    <tr><td>Faster sleep onset and better self-rated sleep</td><td>Drowsiness and dizziness, sometimes into the morning</td></tr>
+                                    <tr><td>Fewer night sweats and hot flashes</td><td>Another daily pill, plus extra labs</td></tr>
+                                    <tr><td>No breast-cancer increase seen with estrogen + progesterone (RR 1.00 vs 1.69 for synthetic progestins) (<a href="https://doi.org/10.1007/s10549-007-9523-x" target="_blank" rel="noopener">Fournier 2008</a>)</td><td>Longer use linked to more lobular and ER+/PR− breast cancers (<a href="https://doi.org/10.1200/JCO.2007.13.4338" target="_blank" rel="noopener">Fournier 2008</a>)</td></tr>
+                                    <tr><td>No link to blood clots in one study</td><td>Can shift thyroid labs slightly</td></tr>
+                                    <tr><td>No rebound hot flashes when stopped</td><td>Breast and clot data are observational, not trials</td></tr>
+                                    <tr><td>Did not worsen mood in the perimenopause trial</td><td>Possible bleeding or spotting changes at first</td></tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="pg-sec">
+                            <h4>⚠️ Side Effects</h4>
+                            <div class="pg-box">
+                                <p>From the <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cf237ff-c4f8-4faa-a7aa-77599c856889" target="_blank" rel="noopener">Prometrium FDA label</a> (200 mg taken with estrogen, 3 years). Take it at bedtime: some women get very drowsy or dizzy.</p>
+                                <table class="pg-keep">
+                                    <tr><th>Side effect</th><th>On it</th><th>Placebo</th></tr>
+                                    <tr><td>Headache</td><td>31%</td><td>27%</td></tr>
+                                    <tr><td>Breast tenderness</td><td>27%</td><td>6%</td></tr>
+                                    <tr><td>Depression</td><td>19%</td><td>12%</td></tr>
+                                    <tr><td>Dizziness</td><td>15%</td><td>9%</td></tr>
+                                    <tr><td>Abdominal bloating</td><td>12%</td><td>5%</td></tr>
+                                    <tr><td>Vaginal discharge</td><td>10%</td><td>3%</td></tr>
+                                    <tr><td>Worry</td><td>8%</td><td>4%</td></tr>
+                                    <tr><td>Breast pain</td><td>6%</td><td>2%</td></tr>
+                                    <tr><td>Hot flashes</td><td>11%</td><td>35%</td></tr>
+                                    <tr><td>Night sweats</td><td>7%</td><td>17%</td></tr>
+                                </table>
+                                <p style="font-size: 0.9em;">Hot flashes and night sweats were less common on treatment.</p>
+                                <p><strong>Do not take it with:</strong> peanut allergy (capsules contain peanut oil), unexplained vaginal bleeding, breast cancer now or past, blood clots now or past, stroke or heart attack now or past, liver disease.</p>
+                                <p style="margin-bottom: 0;"><strong>Call your prescriber right away for:</strong> leg pain or swelling, chest pain or sudden shortness of breath; sudden vision loss or a new severe migraine; a new breast lump; heavy, prolonged or unexpected bleeding; new or worse low mood. It can also alter liver, clotting and thyroid lab results.</p>
+                            </div>
+                        </div>
+
+                        <div class="pg-sec" style="margin-bottom: 0;">
+                            <h4>📋 Tracking Plan and Labs</h4>
+                            <div class="pg-box">
+                                <p>Log daily for 4 weeks before starting and 12 weeks after.</p>
+                                <ul>
+                                    <li><strong>Before starting:</strong> estradiol, total and free testosterone, SHBG, progesterone, TSH and free T4; ask about a pelvic ultrasound if you have unusual bleeding.</li>
+                                    <li><strong>Daily:</strong> progesterone dose taken, sleep quality and time to fall asleep, night sweats, morning grogginess, mood, breast tenderness and bloating, bleeding or spotting.</li>
+                                    <li><strong>6–8 weeks:</strong> recheck estradiol, testosterone, SHBG, free T4.</li>
+                                    <li><strong>3 months:</strong> review the tracker with your prescriber and decide to continue, change the dose, or stop.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Quick Reference Card - Lab Ranges -->
                 <div class="resource-dropdown" style="margin-bottom: 15px;">
                     <div onclick="toggleResourceSection('lab-reference')" style="background: linear-gradient(135deg, #2196f3 0%, #03a9f4 100%); color: white; padding: 20px; border-radius: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
