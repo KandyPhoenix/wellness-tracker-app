@@ -565,6 +565,8 @@
         .se-trt  .se-pill-input:checked + .se-pill-tag  { background: #764ba2; color: #fff; }
         .se-nad .se-pill-tag  { color: #11998e; border-color: #11998e; background: #edfaf7; }
         .se-nad  .se-pill-input:checked + .se-pill-tag  { background: #11998e; color: #fff; }
+        .se-ben .se-pill-tag { color: #2e7d32; border-color: #2e7d32; background: #edf7ee; }
+        .se-ben .se-pill-input:checked + .se-pill-tag { background: #2e7d32; color: #fff; }
         .se-prog .se-pill-tag { color: #6a4c93; border-color: #6a4c93; background: #f3eef9; }
         .se-prog .se-pill-input:checked + .se-pill-tag { background: #6a4c93; color: #fff; }
         .se-supp .se-pill-tag { color: #e65100; border-color: #e65100; background: #fff8f0; }
@@ -2126,6 +2128,15 @@
                     </div>
                 </div>
 
+                <!-- Good Effects -->
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color: #2e7d32; margin-bottom: 12px; font-size: 1.1em;">🌿 Good Effects (selected period)</h3>
+                    <p style="color: #999; font-size: 0.85em; margin-bottom: 10px;">How often each good effect was logged</p>
+                    <div id="ben-frequency-bars" style="display: grid; gap: 6px;">
+                        <span style="color: #aaa; font-style: italic;">No data yet</span>
+                    </div>
+                </div>
+
                 <!-- Category Breakdown -->
                 <div style="margin-bottom: 25px;">
                     <h3 style="color: #11998e; margin-bottom: 12px; font-size: 1.1em;">By Medication</h3>
@@ -3108,6 +3119,23 @@
                     </div>
                 </div>
 
+                <!-- Good Effects Section -->
+                <div class="modal-section">
+                    <h3>Good Effects</h3>
+                    <div class="se-section se-ben">
+                        <div class="se-section-label" style="color:#2e7d32;">🌿 What went well today</div>
+                        <div class="se-pills">
+                            <input type="checkbox" class="se-pill-input" id="modal-ben-slept"><label class="se-pill-tag" for="modal-ben-slept">Slept well</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-ben-asleep"><label class="se-pill-tag" for="modal-ben-asleep">Fell asleep easily</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-ben-nosweats"><label class="se-pill-tag" for="modal-ben-nosweats">No night sweats</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-ben-noflash"><label class="se-pill-tag" for="modal-ben-noflash">No hot flashes</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-ben-calm"><label class="se-pill-tag" for="modal-ben-calm">Felt calm</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-ben-mood"><label class="se-pill-tag" for="modal-ben-mood">Steady mood</label>
+                        </div>
+                        <div style="font-size:0.75em;color:#888;margin-top:4px;">The benefits progesterone is most likely to bring, per your guide. Tracked separately from side effects.</div>
+                    </div>
+                </div>
+
                 <!-- Side Effects Section -->
                 <div class="modal-section">
                     <h3>Side Effects</h3>
@@ -3338,6 +3366,23 @@
         };
 
         // Human-readable labels and categories for side effects
+        const benFields = {
+            'modal-ben-slept': 'benSleptWell',
+            'modal-ben-asleep': 'benFellAsleep',
+            'modal-ben-nosweats': 'benNoNightSweats',
+            'modal-ben-noflash': 'benNoHotFlashes',
+            'modal-ben-calm': 'benCalm',
+            'modal-ben-mood': 'benSteadyMood',
+        };
+        const benLabels = {
+            benSleptWell: 'Slept well',
+            benFellAsleep: 'Fell asleep easily',
+            benNoNightSweats: 'No night sweats',
+            benNoHotFlashes: 'No hot flashes',
+            benCalm: 'Felt calm',
+            benSteadyMood: 'Steady mood',
+        };
+
         const seLabels = {
             acne: { label: 'Acne/oily skin', category: 'TRT', color: '#764ba2' },
             hairChanges: { label: 'Hair thinning/loss', category: 'TRT', color: '#764ba2' },
@@ -3882,6 +3927,34 @@
                     </div>`;
                 }).join('');
             }
+
+            // --- Good effects frequency ---
+            const benContainer = document.getElementById('ben-frequency-bars');
+            if (benContainer) {
+                const benMap = {};
+                let benDays = 0;
+                filteredDates.forEach(d => {
+                    const log = logs[d];
+                    if (!log || !log.benefits) return;
+                    benDays++;
+                    Object.keys(benLabels).forEach(key => {
+                        if (log.benefits[key]) benMap[key] = (benMap[key] || 0) + 1;
+                    });
+                });
+                if (benDays === 0) {
+                    benContainer.innerHTML = '<span style="color: #aaa; font-style: italic;">No good effects logged yet</span>';
+                } else {
+                    benContainer.innerHTML = Object.keys(benLabels).map(key => {
+                        const count = benMap[key] || 0;
+                        const pct = Math.round((count / benDays) * 100);
+                        return `<div class="se-freq-row">
+                            <span class="se-freq-label" style="color: #2e7d32;">${benLabels[key]}</span>
+                            <div class="se-freq-bar-bg"><div class="se-freq-bar" style="width: ${pct}%; background: #2e7d32;"></div></div>
+                            <span class="se-freq-count">${count}/${benDays} days (${pct}%)</span>
+                        </div>`;
+                    }).join('');
+                }
+            }
         }
 
         function formatShortDate(dateStr) {
@@ -4244,6 +4317,11 @@
                 document.getElementById('modal-anxiety-value').textContent = 3;
             }
 
+            Object.entries(benFields).forEach(([elementId, dataKey]) => {
+                const el = document.getElementById(elementId);
+                if (el) el.checked = (log && log.benefits && log.benefits[dataKey]) || false;
+            });
+
             // Populate side effects using global seFields mapping
             Object.entries(seFields).forEach(([elementId, dataKey]) => {
                 const el = document.getElementById(elementId);
@@ -4372,6 +4450,7 @@
                     wellbeing: parseInt(document.getElementById('modal-wellbeing').value),
                     temperature: parseInt(document.getElementById('modal-temperature').value)
                 },
+                benefits: {},
                 sideEffects: {},
                 workout: {
                     done: document.getElementById('modal-workout-done').checked,
@@ -4379,6 +4458,11 @@
                 },
                 notes: document.getElementById('modal-notes').value
             };
+
+            Object.entries(benFields).forEach(([elementId, dataKey]) => {
+                const el = document.getElementById(elementId);
+                if (el) entry.benefits[dataKey] = el.checked;
+            });
 
             // Dynamically gather all side effects using the seFields mapping
             Object.entries(seFields).forEach(([elementId, dataKey]) => {
