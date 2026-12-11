@@ -7201,6 +7201,8 @@
         if (FIREBASE_READY) {
             firebase.initializeApp(firebaseConfig);
             db = firebase.firestore();
+            // Firestore rejects any field set to undefined; drop those instead of failing the whole save
+            db.settings({ ignoreUndefinedProperties: true });
             docRef = db.collection('wellness').doc('data');
             if (window.FBSignIn) FBSignIn.init(); // sign-in bar appears only if Firestore answers permission-denied
         }
@@ -7252,9 +7254,11 @@
             }
         }
 
-        function setSyncStatus(status) {
+        let lastSyncError = null;
+        function setSyncStatus(status, err) {
             const el = document.getElementById('sync-status');
             if (!el) return;
+            lastSyncError = status === 'error' ? err : null;
             const states = {
                 syncing: { text: '↕ Syncing...', color: '#ffc107' },
                 synced:  { text: '✓ Synced',     color: '#28a745' },
@@ -7264,9 +7268,25 @@
             const s = states[status] || states.offline;
             el.textContent = s.text;
             el.style.background = s.color;
+            if (status === 'error' && err) {
+                // Show the actual reason so it can be fixed, and let a tap retry the save
+                el.textContent = '✗ Sync error: ' + (err.code || err.name || 'unknown') + ' (tap to retry)';
+                el.title = String(err.message || err);
+                el.style.pointerEvents = 'auto';
+                el.style.cursor = 'pointer';
+                el.onclick = function() {
+                    alert('Sync error details:\n\n' + (err.code ? err.code + '\n' : '') + String(err.message || err) + '\n\nTrying again now.');
+                    syncToFirebase(true);
+                };
+            } else {
+                el.title = '';
+                el.style.pointerEvents = 'none';
+                el.style.cursor = '';
+                el.onclick = null;
+            }
         }
 
-        function syncToFirebase() {
+        function syncToFirebase(immediate) {
             if (!FIREBASE_READY || !docRef) return;
             // SAFETY: Never push empty/default data to Firebase — it would overwrite real data
             const logCount = appData.dailyLogs ? Object.keys(appData.dailyLogs).length : 0;
@@ -7285,9 +7305,9 @@
                 } catch (err) {
                     console.error('Firebase sync failed:', err);
                     if (window.FBSignIn) FBSignIn.onError(err);
-                    setSyncStatus('error');
+                    setSyncStatus('error', err);
                 }
-            }, 1500);
+            }, immediate === true ? 0 : 1500);
         }
 
         async function syncFromFirebase() {
@@ -7322,8 +7342,13 @@
                         updateInjectionSiteRotation();
                         renderNadMiniChart();
                         console.log('syncFromFirebase: pulled ' + remoteLogCount + ' logs from Firebase');
+                    } else if (localModified > remoteModified) {
+                        // This device has changes the cloud never received (e.g. an earlier save failed) — upload them
+                        console.log('syncFromFirebase: local is newer than the cloud — pushing local changes');
+                        syncToFirebase(true);
+                        return;
                     } else {
-                        console.log('syncFromFirebase: local is newer or equal, no pull needed');
+                        console.log('syncFromFirebase: local and cloud are the same, no pull needed');
                     }
                 } else {
                     console.warn('syncFromFirebase: no document found in Firebase');
