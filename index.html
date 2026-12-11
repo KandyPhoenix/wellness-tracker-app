@@ -565,6 +565,8 @@
         .se-trt  .se-pill-input:checked + .se-pill-tag  { background: #764ba2; color: #fff; }
         .se-nad .se-pill-tag  { color: #11998e; border-color: #11998e; background: #edfaf7; }
         .se-nad  .se-pill-input:checked + .se-pill-tag  { background: #11998e; color: #fff; }
+        .se-prog .se-pill-tag { color: #6a4c93; border-color: #6a4c93; background: #f3eef9; }
+        .se-prog .se-pill-input:checked + .se-pill-tag { background: #6a4c93; color: #fff; }
         .se-supp .se-pill-tag { color: #e65100; border-color: #e65100; background: #fff8f0; }
         .se-supp .se-pill-input:checked + .se-pill-tag  { background: #e65100; color: #fff; }
         .se-gen .se-pill-tag  { color: #5a6370; border-color: #adb5bd; background: #f8f9fa; }
@@ -3137,20 +3139,20 @@
                         </div>
                     </div>
 
-                    <div class="se-section se-nad">
-                        <div class="se-section-label" style="color:#11998e;">💉 NAD+</div>
+                    <div class="se-section se-prog">
+                        <div class="se-section-label" style="color:#6a4c93;">🌙 Progesterone</div>
                         <div class="se-pills">
-                            <input type="checkbox" class="se-pill-input" id="modal-se-flushing"><label class="se-pill-tag" for="modal-se-flushing">Flushing/warmth</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-se-chest-tightness"><label class="se-pill-tag" for="modal-se-chest-tightness">Chest tightness</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-se-nad-nausea"><label class="se-pill-tag" for="modal-se-nad-nausea">Nausea</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-se-lightheaded"><label class="se-pill-tag" for="modal-se-lightheaded">Lightheaded</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-se-cramping"><label class="se-pill-tag" for="modal-se-cramping">Cramping</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-se-bruising"><label class="se-pill-tag" for="modal-se-bruising">Bruising at site</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-se-nad-headache"><label class="se-pill-tag" for="modal-se-nad-headache">Headache</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-se-nad-palpitations"><label class="se-pill-tag" for="modal-se-nad-palpitations">Heart palpitations</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-se-nad-tingling"><label class="se-pill-tag" for="modal-se-nad-tingling">Tingling/numbness</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-se-nad-muscleache"><label class="se-pill-tag" for="modal-se-nad-muscleache">Muscle aches</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-se-prog-groggy"><label class="se-pill-tag" for="modal-se-prog-groggy">Morning grogginess</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-se-prog-breast"><label class="se-pill-tag" for="modal-se-prog-breast">Breast tenderness/pain</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-se-prog-lowmood"><label class="se-pill-tag" for="modal-se-prog-lowmood">Low mood</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-se-prog-bloating"><label class="se-pill-tag" for="modal-se-prog-bloating">Bloating</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-se-prog-discharge"><label class="se-pill-tag" for="modal-se-prog-discharge">Vaginal discharge</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-se-prog-rash"><label class="se-pill-tag" for="modal-se-prog-rash">Rash/hives (allergy)</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-se-prog-bleeding"><label class="se-pill-tag" for="modal-se-prog-bleeding">Vaginal bleeding ⚠️</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-se-prog-leg"><label class="se-pill-tag" for="modal-se-prog-leg">Leg pain/swelling ⚠️</label>
+                            <input type="checkbox" class="se-pill-input" id="modal-se-prog-lump"><label class="se-pill-tag" for="modal-se-prog-lump">New breast lump ⚠️</label>
                         </div>
+                        <div style="font-size:0.75em;color:#888;margin-top:4px;">⚠️ = call your prescriber right away. Headache, dizziness, hot flashes and night sweats are under General.</div>
                     </div>
 
                     <div class="se-section se-supp">
@@ -3284,17 +3286,16 @@
             'modal-se-trt-vaginal-dryness': 'trtVaginalDryness',
             'modal-se-trt-arousal-changes': 'trtArousalChanges',
             'modal-se-trt-orgasm-changes': 'trtOrgasmChanges',
-            // NAD+
-            'modal-se-flushing': 'flushing',
-            'modal-se-chest-tightness': 'chestTightness',
-            'modal-se-nad-nausea': 'nadNausea',
-            'modal-se-lightheaded': 'lightheaded',
-            'modal-se-cramping': 'cramping',
-            'modal-se-bruising': 'bruising',
-            'modal-se-nad-headache': 'nadHeadache',
-            'modal-se-nad-palpitations': 'nadPalpitations',
-            'modal-se-nad-tingling': 'nadTingling',
-            'modal-se-nad-muscleache': 'nadMuscleAche',
+            // Progesterone
+            'modal-se-prog-groggy': 'progGroggy',
+            'modal-se-prog-breast': 'progBreast',
+            'modal-se-prog-lowmood': 'progLowMood',
+            'modal-se-prog-bloating': 'progBloating',
+            'modal-se-prog-discharge': 'progDischarge',
+            'modal-se-prog-rash': 'progRash',
+            'modal-se-prog-bleeding': 'progBleeding',
+            'modal-se-prog-leg': 'progLegSwelling',
+            'modal-se-prog-lump': 'progBreastLump',
             // Iron & Vitamins
             'modal-se-constipation': 'constipation',
             'modal-se-stomach': 'stomach',
@@ -3369,6 +3370,15 @@
             nadPalpitations: { label: 'Heart palpitations', category: 'NAD+', color: '#11998e' },
             nadTingling: { label: 'Tingling/numbness', category: 'NAD+', color: '#11998e' },
             nadMuscleAche: { label: 'Muscle aches', category: 'NAD+', color: '#11998e' },
+            progGroggy: { label: 'Morning grogginess', category: 'Progesterone', color: '#6a4c93' },
+            progBreast: { label: 'Breast tenderness/pain', category: 'Progesterone', color: '#6a4c93' },
+            progLowMood: { label: 'Low mood', category: 'Progesterone', color: '#6a4c93' },
+            progBloating: { label: 'Bloating', category: 'Progesterone', color: '#6a4c93' },
+            progDischarge: { label: 'Vaginal discharge', category: 'Progesterone', color: '#6a4c93' },
+            progRash: { label: 'Rash/hives (allergy)', category: 'Progesterone', color: '#6a4c93' },
+            progBleeding: { label: 'Vaginal bleeding', category: 'Progesterone', color: '#6a4c93' },
+            progLegSwelling: { label: 'Leg pain/swelling', category: 'Progesterone', color: '#6a4c93' },
+            progBreastLump: { label: 'New breast lump', category: 'Progesterone', color: '#6a4c93' },
             constipation: { label: 'Constipation', category: 'Iron/Vitamins', color: '#e65100' },
             stomach: { label: 'Stomach cramps', category: 'Iron/Vitamins', color: '#e65100' },
             nausea: { label: 'Nausea', category: 'Iron/Vitamins', color: '#e65100' },
