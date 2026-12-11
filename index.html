@@ -565,8 +565,8 @@
         .se-trt  .se-pill-input:checked + .se-pill-tag  { background: #764ba2; color: #fff; }
         .se-nad .se-pill-tag  { color: #11998e; border-color: #11998e; background: #edfaf7; }
         .se-nad  .se-pill-input:checked + .se-pill-tag  { background: #11998e; color: #fff; }
-        .se-ben .se-pill-tag { color: #2e7d32; border-color: #2e7d32; background: #edf7ee; }
-        .se-ben .se-pill-input:checked + .se-pill-tag { background: #2e7d32; color: #fff; }
+        .se-section .se-ben .se-pill-tag { color: #2e7d32; border-color: #2e7d32; background: #edf7ee; }
+        .se-section .se-ben .se-pill-input:checked + .se-pill-tag { background: #2e7d32; color: #fff; }
         .se-prog .se-pill-tag { color: #6a4c93; border-color: #6a4c93; background: #f3eef9; }
         .se-prog .se-pill-input:checked + .se-pill-tag { background: #6a4c93; color: #fff; }
         .se-supp .se-pill-tag { color: #e65100; border-color: #e65100; background: #fff8f0; }
@@ -3119,23 +3119,6 @@
                     </div>
                 </div>
 
-                <!-- Good Effects Section -->
-                <div class="modal-section">
-                    <h3>Good Effects</h3>
-                    <div class="se-section se-ben">
-                        <div class="se-section-label" style="color:#2e7d32;">🌿 What went well today</div>
-                        <div class="se-pills">
-                            <input type="checkbox" class="se-pill-input" id="modal-ben-slept"><label class="se-pill-tag" for="modal-ben-slept">Slept well</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-ben-asleep"><label class="se-pill-tag" for="modal-ben-asleep">Fell asleep easily</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-ben-nosweats"><label class="se-pill-tag" for="modal-ben-nosweats">No night sweats</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-ben-noflash"><label class="se-pill-tag" for="modal-ben-noflash">No hot flashes</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-ben-calm"><label class="se-pill-tag" for="modal-ben-calm">Felt calm</label>
-                            <input type="checkbox" class="se-pill-input" id="modal-ben-mood"><label class="se-pill-tag" for="modal-ben-mood">Steady mood</label>
-                        </div>
-                        <div style="font-size:0.75em;color:#888;margin-top:4px;">The benefits progesterone is most likely to bring, per your guide. Tracked separately from side effects.</div>
-                    </div>
-                </div>
-
                 <!-- Side Effects Section -->
                 <div class="modal-section">
                     <h3>Side Effects</h3>
@@ -3180,7 +3163,18 @@
                             <input type="checkbox" class="se-pill-input" id="modal-se-prog-leg"><label class="se-pill-tag" for="modal-se-prog-leg">Leg pain/swelling ⚠️</label>
                             <input type="checkbox" class="se-pill-input" id="modal-se-prog-lump"><label class="se-pill-tag" for="modal-se-prog-lump">New breast lump ⚠️</label>
                         </div>
-                        <div style="font-size:0.75em;color:#888;margin-top:4px;">⚠️ = call your prescriber right away. Headache, dizziness, hot flashes and night sweats are under General.</div>
+                        <div class="se-ben" style="margin-top:8px;">
+                            <div class="se-section-label" style="color:#2e7d32;">🌿 Good effects</div>
+                            <div class="se-pills">
+                                <input type="checkbox" class="se-pill-input" id="modal-ben-slept"><label class="se-pill-tag" for="modal-ben-slept">Slept well</label>
+                                <input type="checkbox" class="se-pill-input" id="modal-ben-asleep"><label class="se-pill-tag" for="modal-ben-asleep">Fell asleep easily</label>
+                                <input type="checkbox" class="se-pill-input" id="modal-ben-nosweats"><label class="se-pill-tag" for="modal-ben-nosweats">No night sweats</label>
+                                <input type="checkbox" class="se-pill-input" id="modal-ben-noflash"><label class="se-pill-tag" for="modal-ben-noflash">No hot flashes</label>
+                                <input type="checkbox" class="se-pill-input" id="modal-ben-calm"><label class="se-pill-tag" for="modal-ben-calm">Felt calm</label>
+                                <input type="checkbox" class="se-pill-input" id="modal-ben-mood"><label class="se-pill-tag" for="modal-ben-mood">Steady mood</label>
+                            </div>
+                        </div>
+                        <div style="font-size:0.75em;color:#888;margin-top:4px;">⚠️ = call your prescriber right away. Good effects are saved apart from side effects. Headache, dizziness, hot flashes and night sweats are under General.</div>
                     </div>
 
                     <div class="se-section se-supp">
