@@ -26,7 +26,7 @@ messaging.onBackgroundMessage((payload) => {
     return self.registration.showNotification(title, options);
 });
 
-const CACHE_NAME = 'wellness-tracker-v20';
+const CACHE_NAME = 'wellness-tracker-v21';
 const ASSETS = [
     './',
     './index.html',
