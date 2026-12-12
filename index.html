@@ -5760,12 +5760,12 @@
             { key: 'testosteroneFree', label: 'Free Testosterone',  regex: /testosterone[,\s]*(free|calculated|bioavailable)|free\s+testosterone|cft\b/i },
             { key: 'estradiol',        label: 'Estradiol',          regex: /estradiol/i },
             { key: 'progesterone',     label: 'Progesterone',       regex: /progesterone/i },
-            { key: 'shbg',             label: 'SHBG',               regex: /shbg\b|sex\s+horm(?:one)?\s+bind/i },
+            { key: 'shbg',             label: 'SHBG',               regex: /shbg\b|sex\s+horm(?:one)?\s+bind/i, unit: /^nmol\/l/i },
             { key: 'prolactin',        label: 'Prolactin',          regex: /prolactin/i },
-            { key: 'dhea',             label: 'DHEA-S',             regex: /dhea-?s\b|dehydroepiandrosterone\s+sulfate/i },
-            { key: 'tsh',              label: 'TSH',                regex: /\btsh\b|thyroid.stimulating hormone/i },
-            { key: 't4',               label: 'Free T4',            regex: /t4[,\s]*free|free\s+t4|thyroxine.{0,20}free/i },
-            { key: 't3',               label: 'Free T3',            regex: /t3[,\s]*free|free\s+t3|triiodothyronine.{0,15}free/i },
+            { key: 'dhea',             label: 'DHEA-S',             regex: /dhea-?s(?:ulfate)?\b|dehydroepiandrosterone\s+sulfate/i },
+            { key: 'tsh',              label: 'TSH',                regex: /\btsh\b|thyroid.stimulating hormone/i, unit: /^(?:u|µ|μ|m)iu\/m?l/i },
+            { key: 't4',               label: 'Free T4',            regex: /t4[,\s]*free|free\s+t4|thyroxine.{0,20}free/i, unit: /^(?:ng\/dl|pmol\/l)/i },
+            { key: 't3',               label: 'Free T3',            regex: /t3[,\s]*free|free\s+t3|triiodothyronine.{0,15}free/i, unit: /^(?:pg\/ml|pmol\/l)/i },
             { key: 'vitd',             label: 'Vitamin D',          regex: /vitamin\s*d\b|25-?(?:oh|hydroxy)/i },
             { key: 'b12',              label: 'Vitamin B12',        regex: /vitamin\s*b-?12\b|cobalamin\b/i },
             { key: 'ferritin',         label: 'Ferritin',           regex: /ferritin/i },
@@ -5909,7 +5909,10 @@
                     // For subsequent context lines, also strip past any re-occurrence of the label
                     // PDF format often has: "TestName [Final]" on one line, "TestName Value Units..." on the next
                     let ctxLines = '';
-                    for (let j = i + 1; j <= Math.min(i + 2, lines.length - 1); j++) {
+                    // Tests with a known unit look further ahead: some PDFs print two labels
+                    // first and both values after (e.g. Free T4 / Free T3); the unit tells them apart
+                    const lookAhead = def.unit ? 6 : 2;
+                    for (let j = i + 1; j <= Math.min(i + lookAhead, lines.length - 1); j++) {
                         let line = lines[j];
                         const reMatch = def.regex.exec(line);
                         if (reMatch) {
@@ -5921,8 +5924,17 @@
                     // If this is a header-only line (e.g. "TestName [Final]"), the actual value
                     // is on the next line — skip restOfLine to avoid picking up label-embedded
                     // numbers like "25" in "Vitamin D, 25-Hydroxy [Final]"
-                    const isHeaderLine = /\[\s*(?:Final|Preliminary|Corrected)\s*\]/i.test(restOfLine);
-                    const ctx = isHeaderLine ? ctxLines : (restOfLine + ctxLines);
+                    const headerTag = /\[\s*(?:Final|Preliminary|Corrected)\s*\]/i.exec(restOfLine);
+                    let ctx;
+                    if (headerTag) {
+                        // Some PDFs put the value on the header line after a repeat of the label:
+                        // "TSH [Final]TSH 1.542 uIU/mL 0.450 - 5.330"
+                        const afterTag = restOfLine.substring(headerTag.index + headerTag[0].length);
+                        const again = def.regex.exec(afterTag);
+                        ctx = again ? afterTag.substring(again.index + again[0].length) + ctxLines : ctxLines;
+                    } else {
+                        ctx = restOfLine + ctxLines;
+                    }
 
                     // Extract all numbers from the context, skipping numbers that are part of
                     // label text like "25-Hydroxy" (number immediately followed by dash+letter)
@@ -5950,6 +5962,11 @@
                     for (const num of allNums) {
                         if (rangeNums.has(num.raw)) continue;
                         if (num.val <= 0) continue;
+                        if (def.unit) {
+                            // The value must be followed by this test's unit, not another test's
+                            const unitText = ctx.substring(num.idx + num.raw.length).replace(/^\s*[HL]{1,2}\b/, '').trimStart();
+                            if (!def.unit.test(unitText)) continue;
+                        }
                         // Skip numbers that look like row/page indices (single digit, not decimal)
                         if (num.val < 10 && !num.raw.includes('.') && num.raw.length === 1) {
                             if (def.key !== 'hba1c') continue;
@@ -5960,10 +5977,16 @@
                     }
 
                     // Also store the reference range if we found two range boundary numbers
-                    if (picked && rangeNums.size >= 2) {
-                        const rangePair = [...rangeNums].map(Number).sort((a, b) => a - b);
-                        if (!results._ranges) results._ranges = {};
-                        results._ranges[def.key] = { low: rangePair[0], high: rangePair[rangePair.length - 1] };
+                    // Use the range printed right after the picked value (not other tests' ranges)
+                    if (picked) {
+                        const afterRx = /(\d+\.?\d*)\s*[-–]\s*(?:[A-Z]\s+)?(\d+\.?\d*)/g;
+                        afterRx.lastIndex = picked.idx + picked.raw.length;
+                        const rr = afterRx.exec(ctx);
+                        if (rr) {
+                            const lo = parseFloat(rr[1]), hi = parseFloat(rr[2]);
+                            if (!results._ranges) results._ranges = {};
+                            results._ranges[def.key] = { low: Math.min(lo, hi), high: Math.max(lo, hi) };
+                        }
                     }
                     debugLog.push({
                         key: def.key,
